@@ -1,0 +1,21 @@
+# Virtual environment
+rag_env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# Local database
+history.db
+
+# Uploaded files
+uploads/
+
+# Generated vector database
+faiss_data/
+
+# Serialized indexes
+*.pkl
