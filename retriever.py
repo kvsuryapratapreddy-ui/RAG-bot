@@ -55,7 +55,7 @@ def hybrid_search(question):
            seen.add(text)
            unique_docs.append(doc)
 
-    return rerank(question,list(results))    
+    return rerank(question,unique_docs)    
 
 
 

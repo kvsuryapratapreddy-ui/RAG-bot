@@ -3,6 +3,9 @@ import sqlite3
 from ingest import ingest
 from query_rewritter import query_rewritter
 from chatbot import get_answer
+import os
+
+
 
 
 app = Flask(__name__)
@@ -81,9 +84,11 @@ def chat():
      
 
      
-
-         m_question = query_rewritter(history,question)
-         answer = get_answer(m_question)
+         if history != '':
+            m_question = query_rewritter(history,question)
+            answer = get_answer(m_question)
+         else:
+              answer = get_answer(question)
          cur.execute("""
                  INSERT INTO history (question, answer)
                   VALUES (?, ?)
@@ -92,6 +97,14 @@ def chat():
          conn.commit()
          conn.close()
          return redirect('/chats')
+
+
+@app.route('/newPDF',methods = ["POST"])
+def newPDF():
+    if os.path.exists("history.db"):
+        os.remove("history.db")
+
+    return redirect("/")
 
 
 if __name__ == "__main__":
